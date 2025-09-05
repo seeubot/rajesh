@@ -2,233 +2,229 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Shiva Parvathi Properties Card</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiva Parvathi Mobile Business Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <style>
     :root {
-      --accent: #1956d0;
-      --light-bg: #f6f7fa;
-      --card-bg: #fff;
-      --shadow: 0 6px 32px #1e293b22;
-      --chip-bg: #eaf2fa;
-      --chip-hover: #ddefff;
-      --chip-border: #bcd2eb;
-      --border-radius: 22px;
-      --primary: #212f44;
-      --subtle: #7d8899;
-      --highlight: #1356d0;
-      --badge-bg: #f0f4fb;
-      --action-bg: #f6fafd;
-      --action-border: #e2e9f2;
+      --accent: #3b49e8;
+      --subtle: #545d6a;
+      --bg: #f2f4f9;
+      --card-bg: rgba(255,255,255,0.8);
+      --glass: blur(12px) saturate(145%);
+      --pill-bg: #e8edfa;
+      --chip-bg: #f5f6fa;
+      --chip-hover: #e7efff;
+      --chip-active: #3b49e8;
+      --shadow: 0 6px 26px #0a214377;
+      --phone-hover: #b8c3e6;
+      --float-btn-bg: #2936ae;
+      --float-btn-fg: #fff;
     }
     html, body {
-      background: var(--light-bg);
-      margin: 0; padding: 0;
-      min-height: 100vh;
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(120deg, #e7ebf5 50%, #d2d9ee 100%);
       font-family: 'Segoe UI', Arial, sans-serif;
-      color: var(--primary);
-      box-sizing: border-box;
-      display: flex; justify-content: center; align-items: center;
-      height: 100vh;
+      color: #23273c;
     }
-    .card-pro {
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0;
+    }
+    .mcard-cont {
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--bg);
+    }
+    .glass-card {
+      width: 98vw; max-width: 410px;
       background: var(--card-bg);
-      border-radius: var(--border-radius);
+      backdrop-filter: var(--glass);
       box-shadow: var(--shadow);
-      padding: min(4vw,38px) min(6vw,42px) min(3vw,32px) min(6vw,42px);
-      width: 98vw; max-width: 490px;
-      display: flex; flex-direction: column; gap: 1.6rem;
-      border: 1.5px solid #e4e9f3;
-      transition: box-shadow .18s, border .15s;
+      border-radius: 25px;
+      margin: 0 auto;
+      padding: 1.26rem 1.25rem 1.06rem 1.25rem;
+      display: flex; flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+      position: relative;
+      animation: cardpop .5s cubic-bezier(.47,2,.63,.77);
     }
-    .card-pro:hover { box-shadow: 0 12px 45px #28395532; border-color: var(--highlight);}
-    .pro-header {
-      display: flex; align-items: center; gap: 18px;
-    }
-    .pro-logo {
-      width: 74px; height: 74px;
-      background: url('https://i.postimg.cc/7YtsQbd0/462336753-1087244612909665-3857803052182235243-n-webp.jpg') center/cover no-repeat;
+    @keyframes cardpop { from{ transform:translateY(45px); opacity:0; } to{ transform:translateY(0); opacity:1;} }
+    .avatar {
+      display: block;
+      margin: 0 auto 5px auto;
+      width: 88px; height: 88px;
       border-radius: 50%;
-      box-shadow: 0 2px 13px #aab8cc33;
-      border: 2px solid #d2e1f6;
-      flex-shrink: 0;
+      background: url('https://i.postimg.cc/7YtsQbd0/462336753-1087244612909665-3857803052182235243-n-webp.jpg') center/cover no-repeat, #dde6f6 50%;
+      box-shadow: 0 2px 14px #17325d23;
+      border: 3.3px solid #e9ecf5;
     }
-    .pro-titles {
-      display: flex; flex-direction: column; gap: 5px; flex: 1;
+    .brand-titles {
+      text-align: center;
+      margin-bottom: 2px;
     }
-    .pro-title-main {
-      font-size: 1.39rem;
+    .brand-titles .main {
+      font-size: 1.37rem;
       font-weight: 800;
-      color: var(--primary);
+      letter-spacing: .01em;
+      color: #22346a;
     }
-    .pro-title-sub {
+    .brand-titles .sub {
       font-size: 1.01rem;
       color: var(--subtle);
       font-weight: 600;
-    }
-    .pro-pill {
-      background: var(--badge-bg);
-      color: var(--highlight);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: .97em;
-      border: 1px solid #bdd2f5;
-      padding: 3px 14px 3px 9px;
-      display: inline-block;
-    }
-    .pro-main-info {
-      display: flex; align-items: flex-start;
-      justify-content: space-between; gap: 1.2rem; flex-wrap: wrap;
-    }
-    .pro-owner { font-weight: bold; color: var(--accent); font-size: 1.12em; }
-    .pro-contact {
-      display: flex; flex-direction: column; gap: 2px;
-      align-items: flex-end;
-    }
-    .pro-contact a {
-      color: var(--highlight); font-size: 1.055em;
-      text-decoration: none; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 7px;
-      margin-bottom: 0.4em; transition: color .16s;
-    }
-    .pro-contact a:hover, .pro-contact a:active { color: #15213a; text-decoration: underline;}
-    .pro-contact .pro-email {
-      color: #4e5e7e; font-size: .97em;
-    }
-    .pro-section-title {
-      color: var(--accent); font-weight: 700;font-size: 1.07em;
-      margin-bottom:2px; display:block;
-    }
-    .actions-bar {
-      margin-top: 7px;
-      display: flex; flex-wrap: wrap; gap:15px;
-      justify-content: flex-end;
-      background: var(--action-bg);
-      border-radius: 1em;
-      padding:6px 7px 4px 10px;
-      border: 1.2px solid var(--action-border);
-    }
-    .action-btn {
-      border: none;
-      background: var(--chip-bg);
-      border-radius: 10px;
-      padding: 8px 17px;
-      font-weight: 600;
-      color: var(--highlight);
-      font-size: 1em;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
-      outline: none;
-      transition: background .13s, color .2s, box-shadow .16s;
-      box-shadow: 0 1px 6px #d5e3fa30;
-    }
-    .action-btn:hover, .action-btn:focus { background: var(--chip-hover); color:#183876;}
-    .cbchips-list {
-      display: flex; flex-wrap: wrap; gap: 9px; margin: 4px 0 0 0;
-      justify-content: flex-start;
-    }
-    .cbchip {
-      background: var(--chip-bg);
-      color: var(--highlight);
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1.2px solid var(--chip-border);
-      font-size: .96em;
-      cursor: pointer;
-      padding: 7px 19px;
-      outline: none; transition: background .11s, color .21s, border-color .19s;
-      user-select: none;
-      box-shadow: 0 1px 7px #e7eefa55;
-      margin-bottom:3px;
-    }
-    .cbchip:hover, .cbchip:focus { background: var(--chip-hover); color: #002871; border-color: var(--highlight);}
-    .cb-section-title { color: var(--subtle); font-weight: 700; }
-    .cb-badges { display: flex; flex-wrap: wrap; gap: 9px; margin: 3px 0 0 0;}
-    .cb-badge {
-      background: var(--badge-bg);
-      color: var(--highlight);
-      border-radius: 7px;
-      font-weight: 600;
-      border: 1.1px solid #bdd2f5;
-      font-size: .96em;
-      padding: 2px 12px;
       letter-spacing: .01em;
+      margin-bottom:2px;
     }
-    .pro-office-section { color: #61769a; font-size: .97em; margin: 3px 0 0 0;}
-    .pro-address { color: #18304d;font-size:1.03em;font-style:italic;margin-top:2px;}
-    @media (max-width:650px){
-      .card-pro{ max-width:98vw; padding:12px 2vw 16px 2vw;}
-      .pro-logo{ width:38px;height:38px;}
-      .pro-title-main{font-size:.97rem;}
-      .actions-bar {gap: 7px;}
-      .cbchips-list{ gap: 5px;}
+    .rera-pill {
+      background: var(--pill-bg);
+      color: var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-size: .95em;
+      font-weight: bold;
+      padding: 2px 16px;
+      display: inline-block;
+      margin: 0 auto 3px auto;
     }
-    @media (max-width:440px){
-      .card-pro{padding:8px 1vw 9px 1vw;}
-      .pro-logo{ width: 32px;height: 32px;}
-      .pro-title-main{font-size:.81rem;}
-      .actions-bar{ flex-direction: column; align-items: stretch;}
-      .action-btn{ justify-content: flex-start;}
-      .cbchips-list{ gap:3px;}
+    .main-block {
+      margin: 0 auto; display: flex; flex-direction:column; gap:0.18rem; align-items:center;
+      font-size: 1.09em;
+    }
+    .owner { font-weight: bold; color: var(--accent); font-size: 1.12em;}
+    .contact { display: flex; flex-direction: column; gap: 2px; align-items: center;}
+    .contact a {
+      background: none;
+      border:none;
+      color: #222b57;
+      font-size: 1.08em;
+      margin: 2.5px 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; font-weight: 500;
+      border-radius: 13px; padding: 3px 4px 3px 9px; transition: background .12s, color .16s;
+    }
+    .contact a:active { background: var(--phone-hover);}
+    .contact .email { color:#434c63; font-size: .98em;}
+    .float-bar {
+      display: flex; gap: 10px;
+      position: fixed;
+      bottom: env(safe-area-inset-bottom,2.5vh); left: 0; right: 0;
+      justify-content: center; align-items: center;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .float-btn {
+      pointer-events: auto;
+      background: var(--float-btn-bg);
+      color: var(--float-btn-fg);
+      border: none;
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: 1.1em;
+      box-shadow: 0 4px 20px 0 #113ec966, 0 1px 8px #19399218;
+      display: flex; align-items: center; gap: 8px;
+      min-width:62px; padding: 13px 19px;
+      margin: 0 3px;
+      cursor: pointer; transition: background .18s,color .22s;
+    }
+    .float-btn:active { background: #4757be; }
+    .section-block {margin-top:11px;}
+    .section-label {
+      color: var(--subtle); font-size:1.07em;font-weight: 700;margin-bottom:2px;display:block;text-align:left;
+    }
+    .chips-list {
+      display: flex; flex-wrap: wrap;
+      gap: 8px; margin:0 0 0 0;
+      justify-content: center;
+    }
+    .chip {
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-weight: 600;
+      border-radius: 11px;
+      border: 1px solid #d0e2fa;
+      font-size: 1em;
+      cursor: pointer;
+      padding: 7px 18px;
+      user-select: none;
+      transition: background .11s, color .19s, border-color .09s;
+      margin-bottom:2px;
+      box-shadow: 0 1px 5px #6e94e91c;
+    }
+    .chip:active{ background: var(--chip-hover); color:var(--chip-active); border-color: var(--chip-active);}
+    .badges {display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+    .badge {
+      background: var(--pill-bg); color: var(--accent);
+      border-radius: 8px; font-weight:600; font-size:.97em;
+      border: 1.2px solid #bdd2f5;
+      padding: 2px 11px;margin-top:1.5px;
+    }
+    .office-block {
+      font-size: .98em; color:#6a758e;
+      margin: 7px 0 0 0; text-align: center;
+    }
+    @media (max-width: 480px) {
+      .glass-card {padding: .8rem .4rem .8rem .4rem; max-width:98vw;}
+      .avatar{width:61px;height:61px;}
+      .brand-titles .main{font-size:.98rem;}
+      .rera-pill{font-size:.92em;}
+      .badges{ gap: 5px;}
     }
   </style>
 </head>
 <body>
-  <main class="card-pro" role="region" aria-label="Shiva Parvathi Properties Business Card">
-    <section class="pro-header">
-      <div class="pro-logo" aria-label="Company Logo"></div>
-      <div class="pro-titles">
-        <div class="pro-title-main">Shiva Parvathi Properties</div>
-        <div class="pro-title-sub">TSRERA Approved Agent</div>
-        <span class="pro-pill">TSRERA No: A02000090100</span>
+  <div class="mcard-cont">
+    <section class="glass-card" aria-label="Shiva Parvathi Properties Mobile Card">
+      <div class="avatar"></div>
+      <div class="brand-titles">
+        <span class="main">Shiva Parvathi Properties</span> <br>
+        <span class="sub">TSRERA Approved Agent</span>
+        <div class="rera-pill">TSRERA No: A02000090100</div>
+      </div>
+      <div class="main-block">
+        <div class="owner">G. RAJESH</div>
+        <div class="contact">
+          <a href="tel:8333977326"><i class="fa-solid fa-phone"></i> 83339 77326</a>
+          <a href="tel:7995508228"><i class="fa-solid fa-phone"></i> 79955 08228</a>
+          <span class="email"><i class="fa-solid fa-envelope"></i> rajeshgproperties@gmail.com</span>
+        </div>
+      </div>
+      <div class="section-block">
+        <span class="section-label">Open Plots (tap location):</span>
+        <div class="chips-list">
+          <button class="chip" data-name="SHADNAGAR"         data-lat="17.03036"  data-lng="78.27454"    >SHADNAGAR</button>
+          <button class="chip" data-name="KANDLAKOYA"        data-lat="17.5718"   data-lng="78.5260"     >KANDLAKOYA</button>
+          <button class="chip" data-name="KADTHAL"           data-lat="17.55028"  data-lng="78.17666"    >KADTHAL</button>
+          <button class="chip" data-name="MEDCHAL"           data-lat="17.3798"   data-lng="78.2938"     >MEDCHAL</button>
+          <button class="chip" data-name="SADASHIVPET"       data-lat="17.6548"   data-lng="77.9517"     >SADASHIVPET</button>
+          <button class="chip" data-name="ALERU"             data-lat="17.78575"  data-lng="79.19476"    >ALERU</button>
+          <button class="chip" data-name="ANDHRA PRADESH"    data-lat="16.9916"   data-lng="80.7777"     >ANDHRA PRADESH</button>
+        </div>
+      </div>
+      <div class="badges" aria-label="approved plots">
+        <span class="badge">HMDA</span>
+        <span class="badge">DTCP</span>
+        <span class="badge">YTDA</span>
+        <span class="badge">RERA</span>
+      </div>
+      <div class="office-block">
+        <b>Office:</b> 2nd floor, Baharathi Arcade, Yadadri Hills, Kushaiguda, LB Nagar
       </div>
     </section>
-    <section class="pro-main-info">
-      <div class="pro-owner">G. RAJESH</div>
-      <div class="pro-contact">
-        <a href="tel:8333977326" title="Call 83339 77326"><i class="fa-solid fa-phone"></i>83339 77326</a>
-        <a href="tel:7995508228" title="Call 79955 08228"><i class="fa-solid fa-phone"></i>79955 08228</a>
-        <span class="pro-email"><i class="fa-solid fa-envelope"></i> rajeshgproperties@gmail.com</span>
-      </div>
-    </section>
-    <!-- Actions Bar -->
-    <nav class="actions-bar" aria-label="Card quick actions">
-      <button class="action-btn" id="saveVcf"><i class="fa-solid fa-address-card"></i>Save Contact</button>
-      <button class="action-btn" id="copyEmail"><i class="fa-solid fa-copy"></i>Copy Email</button>
-      <button class="action-btn" id="quickShare"><i class="fa-solid fa-share-nodes"></i>Quick Share</button>
+    <!-- Floating Actions Bar -->
+    <nav class="float-bar" aria-label="Quick actions">
+      <button class="float-btn" id="saveVcf"><i class="fa-solid fa-address-card"></i>Save</button>
+      <button class="float-btn" id="copyEmail"><i class="fa-solid fa-copy"></i>Email</button>
+      <button class="float-btn" id="quickShare"><i class="fa-solid fa-share-nodes"></i>Share</button>
     </nav>
-    <section>
-      <span class="pro-section-title">Open Plots (click location):</span>
-      <div class="cbchips-list" aria-label="Open Plot Locations">
-        <button class="cbchip" data-name="SHADNAGAR"         data-lat="17.03036"  data-lng="78.27454"    >SHADNAGAR</button>
-        <button class="cbchip" data-name="KANDLAKOYA"        data-lat="17.5718"   data-lng="78.5260"     >KANDLAKOYA</button>
-        <button class="cbchip" data-name="KADTHAL"           data-lat="17.55028"  data-lng="78.17666"    >KADTHAL</button>
-        <button class="cbchip" data-name="MEDCHAL"           data-lat="17.3798"   data-lng="78.2938"     >MEDCHAL</button>
-        <button class="cbchip" data-name="SADASHIVPET"       data-lat="17.6548"   data-lng="77.9517"     >SADASHIVPET</button>
-        <button class="cbchip" data-name="ALERU"             data-lat="17.78575"  data-lng="79.19476"    >ALERU</button>
-        <button class="cbchip" data-name="ANDHRA PRADESH"    data-lat="16.9916"   data-lng="80.7777"     >ANDHRA PRADESH</button>
-      </div>
-    </section>
-    <section>
-      <span class="cb-section-title">Approved Plots:</span>
-      <span class="cb-badges">
-        <span class="cb-badge">HMDA</span>
-        <span class="cb-badge">DTCP</span>
-        <span class="cb-badge">YTDA</span>
-        <span class="cb-badge">RERA</span>
-      </span>
-    </section>
-    <section class="pro-office-section">
-      <span class="cb-section-title">Office:</span>
-      <span class="pro-address">2nd floor, Baharathi Arcade, Yadadri Hills, Kushaiguda, LB Nagar</span>
-    </section>
-  </main>
+  </div>
   <script>
-    // Location Google Maps action
-    document.querySelectorAll('.cbchip').forEach(btn => {
+    // Mobile-focused maps and actions
+    document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', function() {
         const lat = this.getAttribute('data-lat');
         const lng = this.getAttribute('data-lng');
@@ -247,7 +243,7 @@ ORG:Shiva Parvathi Properties
 EMAIL:rajeshgproperties@gmail.com
 TEL;TYPE=work,voice:8333977326
 TEL;TYPE=work,voice:7995508228
-ADR:;;2nd floor, Baharathi Arcade, Yadadri Hills, Kushaiguda, LB Nagar;;;;
+ADR:;;2nd floor, Baharathi Arcade, Yadadri Hills, Kushaiguda, LB Nagar;;;; 
 END:VCARD`;
       const blob = new Blob([vcfData], {type: 'text/vcard'});
       const link = document.createElement('a');
@@ -255,12 +251,13 @@ END:VCARD`;
       link.download = 'Shiva-Parvathi-Properties.vcf';
       document.body.appendChild(link);
       link.click();
-      setTimeout(()=>document.body.removeChild(link),250);
+      setTimeout(()=>document.body.removeChild(link),200);
     });
     // Quick Share (Web Share API)
     document.getElementById('quickShare').addEventListener('click', function() {
       const shareData = {
-        title: 'Shiva Parvathi Properties', text: 'Contact: G. RAJESH\nPhone: 8333977326, 7995508228\nEmail: rajeshgproperties@gmail.com\nhttps://www.google.com/maps/search/?api=1&query=17.3798,78.2938(MEDCHAL)',
+        title: 'Shiva Parvathi Properties',
+        text: 'Contact: G. RAJESH\nPhone: 8333977326, 7995508228\nEmail: rajeshgproperties@gmail.com'
       };
       if(navigator.share){
         navigator.share(shareData).catch(()=>{alert('Sharing cancelled or failed.')});
@@ -272,7 +269,7 @@ END:VCARD`;
     document.getElementById('copyEmail').addEventListener('click', function() {
       navigator.clipboard.writeText('rajeshgproperties@gmail.com').then(()=>{
         this.textContent = 'Copied!';
-        setTimeout(()=>{this.innerHTML='<i class="fa-solid fa-copy"></i>Copy Email'}, 1000);
+        setTimeout(()=>{this.innerHTML='<i class="fa-solid fa-copy"></i>Email'}, 1000);
       });
     });
   </script>
